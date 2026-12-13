@@ -1,0 +1,610 @@
+.page:has(.visualPage) {
+  padding-top: 38px;
+}
+.visualPage h1 {
+  font-size: clamp(32px, 3.2vw, 45px);
+  margin: 12px 0 24px;
+}
+.visualPage .algoList {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin-bottom: 30px;
+}
+.visualPage .algoList a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  padding: 13px 10px;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  border-radius: 9px;
+  color: var(--sub);
+}
+.visualPage .algoList a:hover {
+  background: var(--alt);
+}
+.visualPage .algoList a[aria-current] {
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.vizRoot {
+  container-type: inline-size;
+  --mono: 'JetBrains Mono', monospace;
+  --tint: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --pad: clamp(14px, 2cqw, 28px);
+  min-width: 0;
+  position: relative;
+}
+.vizFull {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  padding: 4vh 5%;
+  overflow: auto;
+  z-index: 100;
+  container-type: inline-size;
+}
+.vizMini {
+  margin: 18px 0 0;
+}
+.vizRoot .vizTop,
+.vizBar,
+.vizButtons,
+.vizFoot,
+.vizNote > div,
+.vizCodeTitle,
+.vizCosts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.vizRoot .vizTop {
+  margin-bottom: 20px;
+}
+.vizRoot .vizTop h2 {
+  font-size: 25px;
+  margin: 0 0 6px;
+}
+.vizRoot .vizTop p,
+.vizRoot .vizNote p,
+.vizRoot .vizQuiz p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+.vizRoot .vizTop .row {
+  gap: 6px;
+  flex-shrink: 0;
+}
+.vizRoot .vizTop .secondary,
+.vizRoot .vizInput .primary {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.vizMini .vizTop p {
+  display: none;
+}
+.vizInput {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.vizInput label {
+  margin: 0;
+  max-width: 100%;
+  text-transform: none;
+}
+.vizInput label:first-child {
+  flex: 1 0 165px;
+}
+.vizInput input {
+  font: 14px var(--mono);
+  padding: 10px;
+}
+.vizInput label:nth-child(2) {
+  width: 120px;
+}
+.vizInput [role='alert'] {
+  width: 100%;
+  color: var(--accent);
+}
+.vizGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.vizStage,
+.vizSide {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  min-width: 0;
+}
+.vizSide {
+  display: flex;
+  flex-direction: column;
+}
+.vizStage {
+  background:
+    radial-gradient(
+      ellipse at 50% 12%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(circle, color-mix(in srgb, var(--sub) 12%, transparent) 1px, transparent 1px) 0
+      0/20px 20px,
+    var(--surface);
+}
+.vizBar {
+  padding: 16px var(--pad) 0;
+  gap: 6px;
+}
+.vizBar small {
+  font-size: 12px;
+  gap: 8px;
+}
+.vizBar i {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 10%, transparent);
+}
+.vizRoot .vizBar button,
+.vizRoot .vizQuiz button {
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 7px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.vizRoot .vizBar .on,
+.vizRoot .vizQuiz [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.vizScene {
+  padding: 78px var(--pad) 102px;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.vizTrack {
+  position: relative;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  --height: clamp(40px, 11cqw, 66px);
+  height: var(--height);
+}
+.vizSlot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  container-type: inline-size;
+}
+.vizTile {
+  font: 600 clamp(10px, 36cqw, 24px) var(--mono);
+  border: 1px solid color-mix(in srgb, var(--sub) 25%, var(--border));
+  border-radius: clamp(5px, 14cqw, 12px);
+  background: var(--alt);
+  width: 90%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    opacity 0.3s;
+  box-shadow:
+    inset 0 2px 0 #ffffff09,
+    0 5px 9px #0001;
+}
+.vizTile.hot,
+.vizTile.cool,
+.vizTile.settled,
+.vizTile.center {
+  --color: var(--accent);
+  background: color-mix(in srgb, var(--color) 17%, var(--surface));
+  border: 1.5px solid var(--color);
+  color: var(--color);
+}
+.vizTile.cool,
+.vizTile.settled {
+  --color: var(--green);
+}
+.vizTile.center {
+  --color: var(--text);
+}
+.vizTile.excluded {
+  opacity: 0.32;
+}
+.vizIndex,
+.vizPointer {
+  position: absolute;
+  font: 12px var(--mono);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+}
+.vizIndex {
+  top: -26px;
+  color: var(--sub);
+}
+.vizPointer {
+  color: var(--accent);
+  top: calc(100% + 7px);
+  font-size: 13px;
+  font-weight: bold;
+  transition-property: left;
+  transition-timing-function: ease-in-out;
+  white-space: nowrap;
+}
+.vizPointer.v1 {
+  color: var(--green);
+}
+.vizPointer.v2 {
+  color: var(--text);
+}
+.vizPointer span {
+  font-size: 21px;
+  line-height: 23px;
+}
+.vizArc {
+  position: absolute;
+  bottom: calc(100% + 30px);
+  height: 38px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-dasharray: 4 3;
+  opacity: 0.88;
+}
+.vizWindow {
+  position: absolute;
+  top: -6px;
+  height: calc(100% + 12px);
+  border: 1px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  border-radius: 12px;
+  transition:
+    left 0.42s ease,
+    width 0.42s ease;
+}
+.vizNote,
+.vizQuiz {
+  margin: 0 var(--pad) var(--pad);
+  padding: 15px 18px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.vizNote {
+  min-height: 100px;
+  background: color-mix(in srgb, var(--surface) 95%, var(--accent));
+  border-color: color-mix(in srgb, var(--border) 85%, var(--accent));
+}
+.vizNote > div {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.vizNote strong {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 610;
+}
+.vizNote code {
+  font: 13px var(--mono);
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.vizMemory {
+  margin: 0 var(--pad) 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font: 13px var(--mono);
+}
+.vizMemory span {
+  color: var(--sub);
+  font:
+    13px Geist,
+    system-ui;
+}
+.vizMemory b {
+  background: var(--tint);
+  color: var(--accent);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.vizMemory strong {
+  color: var(--green);
+  margin-left: auto;
+}
+.vizQuiz > div {
+  margin: 12px 0 5px;
+}
+.vizControls {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 15px var(--pad) 20px;
+}
+.vizControls small {
+  white-space: nowrap;
+  font: 12px var(--mono);
+}
+.vizControls input[type='range'] {
+  appearance: none;
+  padding: 0;
+  width: 100%;
+  border: none;
+  height: 5px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.vizButtons {
+  margin-top: 15px;
+  gap: clamp(3px, 1.7cqw, 22px);
+}
+.vizButtons button:first-child {
+  margin-right: auto;
+}
+.vizButtons select {
+  margin-left: auto;
+  padding: 7px 5px;
+  font-size: 13px;
+  background: var(--alt);
+}
+.vizButtons button:not(.primary) {
+  color: var(--sub);
+  padding: 7px;
+}
+.vizButtons button:not(.primary):hover {
+  color: var(--accent);
+}
+.vizRoot .vizButtons .primary {
+  padding: 12px 18px;
+  gap: 9px;
+  min-width: 112px;
+  margin: 0;
+}
+.vizButtons .lucide {
+  width: 17px;
+  height: 17px;
+}
+.vizRoot .vizCodeTitle {
+  padding: 18px 20px;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 560;
+}
+.vizCodeTitle svg:first-child {
+  color: var(--accent);
+}
+.vizCodeTitle svg:last-child {
+  margin-left: auto;
+}
+.vizCodeTitle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.vizCode {
+  padding: 13px 0;
+  background: color-mix(in srgb, var(--bg) 38%, var(--surface));
+}
+.vizCode > div {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  font: 13px/1.6 var(--mono);
+  border-left: 3px solid transparent;
+  padding: 7px 10px 7px 14px;
+}
+.vizCode code {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vizCode span {
+  color: var(--sub);
+  opacity: 0.66;
+  width: 12px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.vizCode [aria-current] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.vizVars,
+.vizCosts {
+  padding: 17px 20px;
+  border-top: 1px solid var(--border);
+}
+.vizVars h3 {
+  font-size: 14px;
+  font-weight: 550;
+  margin: 0 0 14px;
+}
+.vizVars > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vizVars span {
+  background: var(--alt);
+  padding: 7px 10px;
+  font: 13px var(--mono);
+  color: var(--sub);
+  border-radius: 7px;
+}
+.vizVars b {
+  color: var(--accent);
+  margin-left: 5px;
+}
+.vizCosts {
+  font-size: 13px;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+.vizCosts b {
+  font: 13px var(--mono);
+  margin-left: 6px;
+  color: var(--text);
+}
+.vizFoot,
+.vizOpen {
+  margin-top: 22px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.vizFoot a,
+.vizOpen,
+.vizFoot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-weight: 560;
+}
+@container (max-width:870px) {
+  .vizGrid {
+    grid-template-columns: 1fr;
+  }
+  .vizCode > div {
+    padding-block: 6px;
+  }
+  .vizNote {
+    min-height: 0;
+  }
+  .vizTop {
+    align-items: start !important;
+  }
+}
+@container (max-width:540px) {
+  .vizRoot .vizTop {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .vizTop h2 {
+    font-size: 21px !important;
+  }
+  .vizNote {
+    padding: 12px;
+  }
+  .vizRoot .vizNote p {
+    font-size: 14px;
+  }
+  .vizButtons {
+    gap: 4px;
+  }
+  .vizRoot .vizButtons .primary {
+    min-width: 82px;
+    padding: 10px;
+    gap: 5px;
+  }
+  .vizBar small {
+    font-size: 11px;
+  }
+  .vizRoot .vizBar button {
+    font-size: 11px;
+    padding: 7px;
+    gap: 5px;
+  }
+  .vizScene {
+    padding: 72px 10px 96px;
+  }
+  .vizIndex,
+  .vizPointer {
+    font-size: 10px;
+  }
+  .vizCode > div {
+    gap: 8px;
+    font-size: 12px;
+    padding-left: 6px;
+  }
+  .vizInput {
+    padding: 12px;
+  }
+  .vizInput label:nth-child(2) {
+    width: 100px;
+  }
+  .vizRoot .vizButtons button:not(.primary) {
+    padding: 5px;
+  }
+  .vizControls {
+    padding-inline: 10px;
+  }
+  .vizBar {
+    flex-wrap: wrap;
+  }
+  .vizButtons select {
+    font-size: 12px;
+  }
+  .vizCosts {
+    padding: 15px 12px;
+  }
+}
+@media (max-width: 730px) {
+  .visualPage .algoList {
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .visualPage .algoList a {
+    font-size: 12px;
+    padding: 10px 6px;
+    gap: 6px;
+  }
+  .visualPage .algoList svg {
+    width: 15px;
+  }
+}
+.vizBars .vizTrack {
+  height: 110px;
+}
+.vizBars .vizSlot {
+  align-items: end;
+}
+.vizBars .vizTile {
+  align-items: start;
+  padding-top: 6px;
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent
+  );
+}
+.vizPointer.v1 {
+  padding-top: 0;
+}
+.vizPointer:not(:has(span)) {
+  padding-top: 23px;
+}
+.vizRoot:focus-visible {
+  border-radius: 14px;
+}

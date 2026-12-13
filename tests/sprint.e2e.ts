@@ -1,0 +1,77 @@
+import { test, expect } from '@playwright/test'
+test('mobile tree sprint saves moves, repairs mistakes and finishes with a recap', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 830 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/sprint')
+  await page.getByLabel('Opening topic').selectOption('6')
+  await page.getByLabel('Sprint days per week').selectOption('2')
+  await page.getByRole('button', { name: 'Start sprint' }).click()
+  const tile = (i: number) => page.locator('.sprintTiles button').nth(i)
+  await tile(3).press('Enter')
+  await page.reload()
+  await expect(tile(3)).toHaveAttribute('aria-pressed', 'true')
+  await tile(2).click()
+  await page.getByRole('button', { name: 'Undo' }).click()
+  for (const i of [4, 1, 0, 2]) await tile(i).click()
+  await page.getByText('Check moves').click()
+  await expect(page.locator('.sprintFeedback')).toContainText('Check move 2')
+  await expect(page.locator('.sprintTiles [aria-pressed=true]')).toHaveCount(1)
+  for (const i of [1, 4, 0, 2]) await tile(i).click()
+  await page.getByText('Check moves').click()
+  await expect(page.locator('.sprintFeedback')).toContainText('Corrected')
+  await page.getByText('Replay moves').click()
+  await expect(tile(3)).toHaveAttribute('data-playing', 'true')
+  await page.getByText('Stop replay').click()
+  await page.getByText('Next puzzle').click()
+  await page.getByText('Save & exit').click()
+  await page.locator('.sprintCard').click()
+  await expect(page.locator('.sprintTiles.code')).toBeVisible()
+  for (const next of ['Next puzzle', 'Finish sprint']) {
+    await page.getByRole('button', { name: 'Hint', exact: true }).click()
+    await page.getByText('Show solution').click()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+    await page.getByRole('button', { name: next }).click()
+  }
+  await expect(page.locator('.summitRecap')).toContainText('+10 practice XP')
+  await expect(page.locator('.sprintWeek')).toContainText('1 of 2 sprint days')
+  await page.reload()
+  await expect(page.locator('.summitRecap')).toBeVisible()
+  await page.getByText('Plan another sprint').click()
+  await page.getByRole('button', { name: /5 puzzles/ }).click()
+  await page.getByLabel('Opening topic').selectOption('8')
+  await page.getByText('Start sprint').click()
+  await expect(page.locator('.sprintTiles.graph')).toBeVisible()
+  await expect(page.getByRole('img', { name: '0 of 5 checkpoints reached' })).toBeVisible()
+})
+test('enter from home and order a linked list independently', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.sprintCard').click()
+  await page.getByLabel('Opening topic').selectOption('2')
+  await page.getByText('Start sprint').click()
+  for (const i of [4, 3, 2, 1, 0]) await page.locator('.sprintTiles button').nth(i).click()
+  await page.getByText('Check moves').click()
+  await expect(page.locator('.sprintFeedback')).toContainText('Independent')
+  await page.getByText('Change trail').click()
+  await page.getByText('Leave this trail').click()
+  await expect(page.locator('.sprintIntro')).toBeVisible()
+})
+test('choose pseudocode first and view recall history in analytics', async ({ page }) => {
+  await page.goto('/sprint')
+  await page.getByLabel('Opening topic').selectOption('6')
+  await page.getByLabel('Start with shuffled pseudocode').check()
+  await page.getByText('Start sprint').click()
+  for (const text of [
+    'walk(node):',
+    'if node == null: return',
+    'walk(node.left)',
+    'output.append(node.value)',
+    'walk(node.right)',
+  ]) {
+    await page.locator('.sprintTiles code').filter({ hasText: text }).click()
+  }
+  await page.getByText('Check moves').click()
+  await expect(page.locator('.sprintFeedback')).toContainText('Independent')
+  await page.goto('/analytics')
+  await page.getByText('Review dates and results').click()
+  await expect(page.locator('.recallItem')).toContainText('First review pending')
+})

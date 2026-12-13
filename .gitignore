@@ -1,0 +1,19 @@
+node_modules
+.next
+.env*
+!.env.example
+public/vs
+public/practice.js
+public/summit.webp
+test-results
+playwright-report
+*.tsbuildinfo
+.arena-jvm/
+.arena-auth/
+public/valley.webp
+
+# Server-only judge cases and generated database seed
+/lib/private.ts
+/supabase/seed.sql
+.DS_Store
+next-env.d.ts

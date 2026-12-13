@@ -1,0 +1,692 @@
+.sprintCard {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 16px;
+  padding: 18px 26px;
+  margin-bottom: 22px;
+  background:
+    linear-gradient(90deg, #100e25 10%, #191335ed 48%, #23144c3d 90%),
+    url('/valley.webp') center 48% / cover;
+  border: 1px solid #534377;
+  box-shadow: 0 12px 22px #07041420;
+  color: #f9f7ff;
+}
+.sprintCard:hover {
+  border-color: #b8a3ff;
+  color: white;
+  transform: translateY(-2px);
+}
+.sprintCard strong {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+.sprintCard small {
+  font-size: 14px;
+  color: #ddd9ff;
+  margin-top: 4px;
+}
+.sprintCard > .lucide {
+  margin-left: auto;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff59;
+  background: #120d3099;
+  padding: 9px;
+  border-radius: 50%;
+}
+.climber {
+  width: 54px;
+  height: 64px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px #41268466);
+}
+.sprintCard:hover .climber {
+  animation: campHop 0.55s ease;
+}
+@keyframes campHop {
+  50% {
+    transform: translateY(-6px) rotate(-6deg);
+  }
+}
+.page:has(.summit) {
+  padding-top: 32px;
+}
+.summit {
+  max-width: 1080px;
+  margin: auto;
+  scroll-margin-top: 14px;
+  --glow: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+.summit h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -1.6px;
+  margin: 10px 0 22px;
+}
+.summit h2 {
+  font-size: clamp(23px, 2.3vw, 32px);
+  letter-spacing: -0.8px;
+  margin: 12px 0 6px;
+}
+.summit h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.summit p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 6px 0 16px;
+  color: var(--sub);
+}
+.summit a,
+.sprintFeedback strong,
+.sprintStops > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.summit > .between > a {
+  font-size: 14px;
+}
+.summit [data-stop]:focus {
+  outline: 0;
+}
+.summit .panel {
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.sprintGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.sprintGrid aside {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.summit .primary,
+.summit .secondary {
+  margin: 0;
+  min-height: 44px;
+}
+.sprintIntro .primary {
+  width: 100%;
+}
+.sprintIntro:before {
+  content: '';
+  display: block;
+  background:
+    linear-gradient(0deg, #120a3238, transparent),
+    url('/summit.webp') 76% 48% / cover;
+  margin: calc(-1 * clamp(18px, 2.4vw, 32px)) calc(-1 * clamp(18px, 2.4vw, 32px)) 24px;
+  height: 145px;
+  border-radius: 15px 15px 0 0;
+}
+.sprintSizes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.sprintSizes button {
+  border-radius: 12px;
+  background: var(--alt);
+  border: 1px solid var(--border);
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  text-align: left;
+}
+.sprintSizes button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--glow);
+}
+.sprintSizes small {
+  grid-column: 2;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+.sprintIntro label {
+  display: block;
+  font-weight: 600;
+}
+.summit select {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 450;
+  padding: 10px;
+  color: var(--text);
+  max-width: 100%;
+  cursor: pointer;
+}
+.sprintIntro select {
+  display: block;
+  width: 100%;
+  margin: 8px 0 12px;
+}
+.sprintWeek label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.sprintWeek select {
+  padding: 7px;
+}
+.sprintDays {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  margin: 20px 0;
+}
+.sprintDays > span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 11px;
+}
+.sprintDays span span {
+  background: var(--alt);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+}
+.sprintDays .done span {
+  color: var(--green);
+  border-color: var(--green);
+}
+.sprintDays svg {
+  width: 15px;
+}
+.sprintWeek p,
+.sprintInfo p,
+.sprintStops p {
+  font-size: 14px;
+}
+.sprintWeek p:last-child,
+.sprintInfo p:last-child {
+  margin-bottom: 0;
+}
+.summitTrail {
+  height: 184px;
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(0deg, #0c072e9e, #1b174633),
+    url('/valley.webp') center 52% / cover;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.summitPath {
+  width: 100%;
+  height: 100%;
+}
+.summitTrail > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #211442;
+  border: 2px solid #cbb8ff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-weight: 700;
+  box-shadow: 0 0 0 5px #160c3744;
+  transition: background 0.4s;
+}
+.summitTrail > span.reached {
+  background: #74f3ca;
+  border-color: white;
+  color: #102333;
+}
+.summitWalker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  height: 53px;
+  transition:
+    left 0.6s ease-in-out,
+    top 0.6s ease;
+  pointer-events: none;
+}
+.summitWalker .climber {
+  height: 53px;
+  filter: drop-shadow(0 2px 2px #0006);
+}
+.sprintStops > div:not(.row) {
+  margin: 8px 0;
+  padding: 10px 6px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.sprintStops small,
+.summitRecap small {
+  font-weight: 400;
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.sprintStops [aria-current] {
+  background: var(--glow);
+  color: var(--accent);
+}
+.sprintStops b {
+  display: grid;
+  place-items: center;
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.sprintStops b svg {
+  color: var(--green);
+  width: 17px;
+}
+.sprintStops button {
+  font-size: 13px;
+  color: var(--sub);
+}
+.sprintTiles {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  padding: 34px 12px;
+  background:
+    radial-gradient(var(--border) 0.8px, transparent 1px) center/17px 17px,
+    var(--bg);
+  border-radius: 14px;
+  margin: 20px 0;
+}
+.sprintTiles button {
+  position: relative;
+  justify-content: center;
+  font:
+    600 20px 'JetBrains Mono',
+    monospace;
+  background: var(--alt);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: 12px;
+  min-height: 52px;
+  min-width: 50px;
+  box-shadow: 0 3px 0 var(--border);
+  padding: 8px;
+}
+.sprintTiles button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.sprintTiles button[aria-pressed='true'] {
+  background: var(--button);
+  color: var(--ink);
+  border-color: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 0 4px var(--glow);
+}
+.sprintTiles button b {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  background: var(--text);
+  color: var(--bg);
+}
+.sprintTiles.chain {
+  gap: 24px;
+}
+.sprintTiles.chain button:not(:last-child):after {
+  content: '→';
+  position: absolute;
+  left: calc(100% + 5px);
+  color: var(--sub);
+  font-size: 15px;
+}
+.sprintTiles.interval button {
+  font-size: 15px;
+  padding: 10px;
+}
+.sprintTiles.tree,
+.sprintTiles.graph {
+  display: block;
+  position: relative;
+  height: 244px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.sprintTiles > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sprintTiles:is(.tree, .graph) button {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  min-width: 48px;
+  min-height: 48px;
+}
+.sprintReader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sprintTiles.code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+  gap: 10px;
+}
+.sprintTiles.code button {
+  justify-content: flex-start;
+  min-height: 38px;
+  padding: 9px 14px;
+  text-align: left;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.sprintTiles.code code,
+.orderedCode code {
+  font:
+    13px/1.45 'JetBrains Mono',
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.sprintAnswer {
+  margin: 8px 0 20px;
+}
+.sprintAnswer > .between {
+  min-height: 36px;
+}
+.sprintAnswer small,
+.sprintAnswer button {
+  color: var(--sub);
+  font-size: 13px;
+}
+.orderedTiles {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.orderedTiles code {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  min-width: 38px;
+  min-height: 40px;
+  border-radius: 8px;
+  font:
+    14px 'JetBrains Mono',
+    monospace;
+  color: var(--accent);
+  background: var(--glow);
+}
+.orderedCode {
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--bg);
+}
+.orderedCode code {
+  display: block;
+  color: var(--accent);
+}
+.sprintAnswer code:not(.empty) {
+  animation: placeTile 0.22s ease-out;
+}
+@keyframes placeTile {
+  from {
+    transform: translateY(-7px);
+    opacity: 0.3;
+  }
+}
+.sprintAnswer .empty {
+  color: var(--sub);
+  opacity: 0.75;
+}
+.orderedTiles .empty {
+  background: none;
+  border: 1px dashed var(--sub);
+}
+.sprintFeedback {
+  border-radius: 12px;
+  background: var(--glow);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.sprintFeedback strong {
+  color: var(--accent);
+}
+.sprintFeedback p:last-child {
+  margin-bottom: 0;
+}
+.summitRecap > a {
+  border-top: 1px solid var(--border);
+  justify-content: space-between;
+  padding: 15px 0;
+  color: var(--text);
+}
+.summitRecap > a span:last-child {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--accent);
+  text-align: right;
+}
+.summitRecap .sprintWeek {
+  margin-top: 24px;
+  max-width: 410px;
+}
+@media (max-width: 910px) {
+  .sprintGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sprintIntro:before {
+    height: 112px;
+  }
+}
+@media (max-width: 620px) {
+  .sprintCard {
+    padding: 14px;
+    gap: 10px;
+  }
+  .sprintCard strong {
+    font-size: 17px;
+  }
+  .sprintCard small {
+    font-size: 12px;
+  }
+  .sprintCard .climber {
+    width: 40px;
+    height: 50px;
+  }
+  .sprintCard > .lucide {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+  .summit .panel {
+    padding: 15px;
+  }
+  .sprintIntro:before {
+    margin: -15px -15px 18px;
+  }
+  .summitTrail {
+    height: 135px;
+  }
+  .summitWalker,
+  .summitWalker .climber {
+    height: 38px;
+  }
+  .summitTrail > span {
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+  }
+  .summitTrail > span svg {
+    width: 15px;
+  }
+  .sprintTiles {
+    gap: 5px;
+    padding: 24px 4px;
+  }
+  .sprintTiles button {
+    font-size: 15px;
+    min-width: clamp(28px, 9vw, 42px);
+    min-height: 43px;
+    border-radius: 8px;
+    padding: 5px;
+  }
+  .sprintTiles.chain {
+    gap: 20px;
+  }
+  .sprintTiles.code {
+    padding: 12px;
+  }
+  .sprintTiles.code button {
+    padding: 9px;
+  }
+  .sprintTiles.code code,
+  .orderedCode code {
+    font-size: 12px;
+  }
+  .sprintSizes button {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .sprintSizes small {
+    font-size: 12px;
+  }
+  .summit .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .summit > .between > a {
+    font-size: 12px;
+  }
+  .summit .primary,
+  .summit .secondary {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .orderedTiles {
+    gap: 4px;
+  }
+  .orderedTiles code {
+    min-width: 31px;
+  }
+}
+.sprintTiles button[data-playing],
+.sprintAnswer code[data-playing] {
+  background: var(--green);
+  color: var(--bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 20%, transparent);
+}
+.sprintIntro:before {
+  background-color: #18153a;
+}
+.summit .sprintFeedback {
+  scroll-margin: 20px;
+}
+.sprintTiles button[aria-pressed='true'] b {
+  animation: placeTile 0.2s ease-out;
+}
+.sprintIntro label.sprintFormat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 14px 0;
+}
+.sprintFormat input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.sprintRecall {
+  margin-top: 22px;
+}
+.sprintRecall .eyebrow {
+  margin-bottom: 12px;
+}
+.recallCounts {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.recallCounts strong {
+  font-size: 23px;
+}
+.recallCounts small,
+.recallItem small {
+  color: var(--sub);
+  margin-top: 4px;
+}
+.recallItem,
+.recallItem > span,
+.recallItem > span > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.recallItem {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.recallItem > span {
+  font-size: 13px;
+}
+.recallItem > span > b {
+  background: var(--alt);
+  border-radius: 50%;
+  padding: 5px;
+  color: var(--accent);
+}
+.recallItem > span > b.solo {
+  color: var(--green);
+}
+.recallItem svg {
+  width: 14px;
+  height: 14px;
+}

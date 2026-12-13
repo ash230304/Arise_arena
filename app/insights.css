@@ -1,0 +1,244 @@
+nav details div {
+  max-height: calc(100dvh - 105px);
+  overflow-y: auto;
+}
+nav.open {
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+}
+.insights h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 14px 0;
+}
+.insights .panel h2,
+.insights .panel h3 {
+  margin: 4px 0;
+}
+.insights .metrics {
+  margin: 26px 0;
+}
+.insights .metrics strong {
+  font-size: 30px;
+}
+.insights .metrics p,
+.insights p {
+  font-size: 15px;
+}
+.insights .panel .wraprow {
+  gap: 12px;
+}
+.insights .panel > a,
+.focusLink,
+.topicRows a,
+.dayList a,
+.milestoneGrid span,
+.chartLegend,
+.chartLegend span,
+.topicRows small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chartLegend {
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.chartLegend span:before {
+  content: '';
+  height: 9px;
+  width: 9px;
+  border-radius: 3px;
+}
+.chartLegend span:nth-child(1):before,
+.dayBars i:first-child,
+.topicRows i:first-child {
+  background: var(--green);
+}
+.chartLegend span:nth-child(2):before,
+.dayBars i:nth-child(2),
+.topicRows i:nth-child(2) {
+  background: var(--accent);
+}
+.chartLegend span:nth-child(3):before,
+.dayBars i:nth-child(3) {
+  background: #ec8951;
+}
+.chartScroll {
+  overflow-x: auto;
+}
+.dayBars {
+  display: flex;
+  gap: 3px;
+}
+.dayBars button {
+  flex: 1;
+  min-width: 0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 1px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dayBars button:hover,
+.dayBars button[aria-pressed='true'] {
+  background: var(--alt);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.dayBars button > div {
+  height: 145px;
+  width: min(65%, 56px);
+  background: var(--alt);
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.dayBars i {
+  transition: height 0.35s;
+}
+.insights .between > small {
+  color: var(--sub);
+  margin: 8px 0 16px;
+}
+.focusLink,
+.topicRows a,
+.dayList a {
+  justify-content: space-between;
+}
+.focusLink {
+  margin-top: 18px;
+}
+.topicRows a,
+.dayList a {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+.topicRows summary {
+  font-weight: 600;
+}
+.topicRows summary span,
+.topicRows small,
+.dayList small {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+.topicRows summary span {
+  float: right;
+}
+.topicRows summary > div {
+  display: flex;
+  background: var(--border);
+  clear: both;
+  height: 7px;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.topicRows details {
+  margin: 0;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.topicRows details[open] {
+  background: var(--surface);
+  border-radius: 14px;
+}
+.topicRows details[open] summary {
+  margin-bottom: 16px;
+}
+.insights .topicRows small svg {
+  width: 15px;
+}
+.milestoneGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(295px, 100%), 1fr));
+  margin: 25px 0;
+}
+.milestoneGrid a {
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+}
+.milestoneGrid .between {
+  color: var(--sub);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.milestoneGrid .won .between {
+  color: var(--green);
+}
+.milestoneGrid .between > svg {
+  height: 30px;
+  width: 30px;
+  color: var(--accent);
+}
+.milestoneGrid progress {
+  margin-top: auto;
+  accent-color: var(--accent);
+  height: 9px;
+  width: 100%;
+}
+.milestoneGrid .won progress {
+  accent-color: var(--green);
+}
+.milestoneGrid a:hover,
+.focusLink:hover {
+  border-color: var(--accent);
+}
+.filters select,
+.filters input {
+  max-width: 100%;
+}
+.filterCount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.filterCount button {
+  color: var(--accent);
+}
+@media (max-width: 680px) {
+  .topicRows summary span {
+    float: none;
+    display: block;
+    margin-top: 6px;
+  }
+  .dayList a,
+  .topicRows a {
+    flex-wrap: wrap;
+  }
+  .filters select {
+    flex: 1 1 130px;
+  }
+}
+.dayBars i,
+.topicRows i,
+.predictProgress i {
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+}
+.topicRows i {
+  height: 100%;
+}
+.topicRows summary {
+  display: block;
+}
+.topicRows summary:before {
+  margin-right: 10px;
+}
+.dayBars button > div {
+  flex-shrink: 0;
+}

@@ -1,0 +1,362 @@
+.page:has(.radar) {
+  padding-top: 38px;
+}
+.radar h1 {
+  font-size: clamp(34px, 3.3vw, 48px);
+  margin: 8px 0 0;
+}
+.radar > .between:first-child {
+  margin-bottom: 28px;
+  gap: 10px;
+}
+.radar .levels {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 4px;
+  background: var(--surface);
+  margin: 0;
+  max-width: 100%;
+  gap: 3px;
+}
+.radar .levels button {
+  padding: 11px 15px;
+}
+.radar .levels .active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--button) 16%, var(--bg));
+}
+.radarLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.drill {
+  min-width: 0;
+  padding: clamp(18px, 2.45vw, 36px);
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in srgb, var(--button) 10%, transparent),
+      transparent 52%
+    ),
+    var(--surface);
+}
+.radar p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 8px 0 14px;
+}
+.drill h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  margin: 22px 0 10px;
+}
+.drill .radarPrompt {
+  color: var(--text);
+  font-size: clamp(16px, 1.22vw, 18px);
+  margin-bottom: 9px;
+}
+.drill .clue,
+.radarLink,
+.radarCoach button,
+.reader > button:first-child {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+  gap: 7px;
+  padding: 6px 0;
+}
+.radarHint,
+.radarResult {
+  padding: 14px 17px;
+  background: var(--alt);
+  border-radius: 10px;
+}
+.radarHint {
+  border-left: 3px solid var(--accent);
+}
+.radar h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 24px 0 14px;
+}
+.radarChoices {
+  display: grid;
+  gap: 10px;
+}
+.radarChoices button {
+  gap: 16px;
+  text-align: left;
+  background: var(--bg);
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+}
+.radarChoices button:not(:disabled):hover,
+.patternShelf button:hover {
+  border-color: var(--accent);
+  background: var(--alt);
+}
+.radarChoices button > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  background: var(--alt);
+  font:
+    14px 'JetBrains Mono',
+    monospace;
+  color: var(--accent);
+}
+.radarChoices button b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.radarChoices button small {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.radarChoices button:disabled {
+  opacity: 0.69;
+  cursor: default;
+}
+.radar .good,
+.radar .miss {
+  --tone: var(--green);
+  opacity: 1 !important;
+  background: color-mix(in srgb, var(--tone) 7%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+}
+.radar .miss {
+  --tone: #fb967f;
+}
+[data-theme='Minimal Light'] .radar .miss {
+  --tone: #a13620;
+}
+.radar .good > span,
+.radar .miss > span,
+.radarResult b {
+  color: var(--tone);
+}
+.radarResult {
+  margin-top: 14px;
+  line-height: 1.6;
+}
+.radarChoices.binary {
+  grid-template-columns: 1fr 1fr;
+}
+.binary button {
+  justify-content: center;
+  padding: 11px;
+}
+.radarProgress,
+.radarCoach {
+  padding: clamp(18px, 2vw, 28px);
+}
+.radarProgress strong {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.radarProgress progress {
+  margin: 18px 0 10px;
+  height: 9px;
+  width: 100%;
+  display: block;
+}
+.radarProgress button {
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+  font-size: 14px;
+  padding: 14px 4px;
+  gap: 7px;
+}
+.radarProgress button small {
+  margin-left: auto;
+}
+.radarProgress button:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.radarProgress button[aria-pressed='true'],
+.radarProgress button[aria-pressed='true'] small {
+  color: var(--accent);
+}
+.radarCoach ol {
+  color: var(--sub);
+  padding-left: 18px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.radarCoach li {
+  margin-bottom: 6px;
+}
+.radarDemo {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 24px;
+}
+.demoCells {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 14px 0;
+}
+.demoCells b {
+  font:
+    16px 'JetBrains Mono',
+    monospace;
+  min-width: 46px;
+  text-align: center;
+  padding: 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--alt);
+}
+.demoCells .lit {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--button) 16%, var(--bg));
+  animation: radarLift 0.32s ease-out;
+}
+@keyframes radarLift {
+  from {
+    transform: translateY(7px);
+    opacity: 0.5;
+  }
+}
+.radarDemo .row {
+  justify-content: center;
+}
+.radarDemo button {
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--alt);
+}
+.radarDetails details {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+.radarDetails summary {
+  color: var(--accent);
+  font-weight: 550;
+}
+.radarDetails pre {
+  overflow-x: auto;
+  padding: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border-radius: 10px;
+  font:
+    13px/1.65 'JetBrains Mono',
+    monospace;
+}
+.radarDetails h4 {
+  margin-bottom: 5px;
+}
+.radarLink {
+  display: inline-flex;
+  margin-top: 14px;
+}
+.patternShelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.patternShelf button {
+  display: block;
+  text-align: left;
+  padding: 22px;
+  height: 100%;
+}
+.patternShelf strong {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.patternShelf p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.patternShelf small {
+  color: var(--accent);
+}
+.radarSearch label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.radarSearch label > * {
+  margin: 0;
+}
+.radarSearch label svg {
+  width: 18px;
+}
+.reader {
+  max-width: 810px;
+  margin: auto;
+}
+@media (max-width: 940px) {
+  .radarLayout {
+    grid-template-columns: 1fr;
+  }
+  .patternShelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 610px) {
+  .patternShelf {
+    grid-template-columns: 1fr;
+  }
+  .radar .levels button {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .radarChoices button {
+    gap: 11px;
+    padding: 12px;
+  }
+  .radar .levels {
+    margin-top: 12px;
+  }
+  .radarDemo {
+    padding: 12px;
+  }
+  .radarChoices button small {
+    font-size: 13px;
+  }
+  .radarChoices button b {
+    font-size: 15px;
+  }
+}
+.patternGraph {
+  display: block;
+  width: min(100%, 410px);
+  height: auto;
+  margin: auto;
+}
+.patternGraph text {
+  fill: var(--sub);
+  font:
+    600 15px 'JetBrains Mono',
+    monospace;
+  text-anchor: middle;
+}
+.patternGraph line,
+.patternGraph circle {
+  transition:
+    stroke 0.35s,
+    opacity 0.35s,
+    fill 0.35s;
+}

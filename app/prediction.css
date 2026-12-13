@@ -1,0 +1,185 @@
+.predictPanel {
+  --wash: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 0;
+  scroll-margin: 18px;
+}
+.vizRoot .predictPanel {
+  margin: 12px var(--pad);
+}
+.predictPanel:has(.predictHead) {
+  padding: 16px;
+  background: var(--surface);
+}
+.predictPanel .predictStart,
+.predictHead,
+.predictChoices,
+.predictPanel .predictAction,
+.predictChoices button,
+.predictChoices a,
+.practiceSummary a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.predictPanel .predictStart,
+.predictHead {
+  justify-content: space-between;
+}
+.predictPanel .predictStart {
+  border: 0;
+  background: none;
+  text-align: left;
+  width: 100%;
+  padding: 14px;
+  color: var(--accent);
+  border-radius: 13px;
+}
+.predictPanel .predictStart span {
+  flex: 1;
+}
+.predictPanel strong {
+  color: var(--text);
+  display: block;
+  font-size: 15px;
+}
+.predictPanel small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+}
+.predictPanel svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.predictPanel .predictStart:hover {
+  background: var(--alt);
+}
+.predictHead {
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.predictHead button {
+  padding: 6px;
+  background: transparent;
+  border: 0;
+}
+.predictProgress {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0 16px;
+}
+.predictProgress i {
+  height: 4px;
+  background: var(--border);
+  flex: 1;
+  border-radius: 3px;
+}
+.predictProgress i.filled {
+  background: var(--accent);
+}
+.predictChoices {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.predictPanel button,
+.predictPanel textarea {
+  max-width: 100%;
+  font-size: 14px;
+}
+.predictChoices button,
+.predictPanel button.predictAction {
+  background: var(--alt);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  justify-content: flex-start;
+}
+.predictChoices button b {
+  color: var(--accent);
+  font:
+    13px 'JetBrains Mono',
+    monospace;
+}
+.predictChoices button:disabled {
+  opacity: 1;
+}
+.predictChoices button.right {
+  color: var(--green);
+  border-color: var(--green);
+}
+.predictChoices button.wrong {
+  border-style: dashed;
+  border-color: var(--sub);
+  color: var(--sub);
+  text-decoration: line-through;
+}
+.predictPanel button.predictAction {
+  background: var(--button);
+  color: var(--ink);
+  justify-content: center;
+}
+.predictPanel > .predictAction,
+.predictReason button {
+  margin-top: 12px;
+}
+.predictReason {
+  background: var(--wash);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 14px;
+}
+.predictPanel textarea {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  resize: vertical;
+  min-height: 92px;
+}
+.predictPanel [data-question]:focus {
+  outline: 0;
+}
+.predictPanel p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.predictPanel a,
+.practiceSummary a {
+  color: var(--accent);
+  font-size: 14px;
+}
+.practiceSummary {
+  margin: 20px 0;
+}
+.practiceSummary progress {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 10px;
+}
+.practiceSummary details {
+  margin-top: 15px;
+}
+.practiceSummary details a {
+  margin-top: 10px;
+}
+.deepTransport[inert],
+.vizControls[inert] {
+  display: none;
+}

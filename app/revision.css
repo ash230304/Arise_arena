@@ -1,0 +1,204 @@
+.revisionHub h1 {
+  margin: 8px 0 18px;
+}
+.revisionHub > .between a {
+  font-size: 14px;
+}
+.revGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+  margin: 0 0 18px;
+}
+.revGrid > * {
+  min-width: 0;
+}
+.revHero,
+.revBox,
+.dailyCard {
+  padding: clamp(18px, 2vw, 30px);
+}
+.revHero {
+  background: radial-gradient(ellipse at top right, #845cf337, transparent 70%), var(--surface);
+}
+.revHero h2,
+.dailyCard h3 {
+  margin: 12px 0 6px;
+  color: var(--text);
+}
+.revHero p,
+.revBox p,
+.revExplain p,
+.revisionHub > p {
+  font-size: 14px;
+  margin: 7px 0 16px;
+}
+.dailyCard,
+.sessionBar,
+.signal,
+.revRows a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.dailyCard {
+  background:
+    linear-gradient(90deg, #090819fa 5%, #100d24dc 52%, #0a0b174c),
+    url('/valley.webp') center 29% / cover;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+}
+.dailyCard:hover {
+  border-color: var(--accent);
+}
+.dailyCard .eyebrow {
+  color: #ffd485;
+}
+.dailyCard h3,
+.dailyCard > svg {
+  color: white;
+}
+.dailyCard small {
+  color: #e0def5;
+}
+.dailyCard > svg {
+  width: 34px;
+  height: 34px;
+  background: #141123bb;
+  border-radius: 50%;
+  padding: 7px;
+}
+.revBox h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.revBox h3 svg {
+  color: var(--accent);
+  margin-right: 6px;
+}
+.signal {
+  border-top: 1px solid var(--border);
+  width: 100%;
+  font-size: 14px;
+  padding: 10px 0;
+  text-align: left;
+}
+.signal[aria-pressed='true'] {
+  color: var(--accent);
+}
+.signal small {
+  text-align: right;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 13px;
+}
+.week > div > div {
+  height: 42px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--alt);
+  border-radius: 6px;
+  margin: 5px auto;
+  width: 65%;
+}
+.week span {
+  background: linear-gradient(var(--accent), var(--button));
+  width: 100%;
+  border-radius: 6px;
+  transition: height 0.4s;
+}
+.week small {
+  font-size: 12px;
+  display: block;
+}
+.revExplain {
+  font-size: 14px;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+.revRows > div,
+.revRows > p {
+  padding: 16px 22px;
+}
+.revRows > div + div {
+  border-top: 1px solid var(--border);
+}
+.revRows a {
+  color: var(--text);
+}
+.revRows a > div + div {
+  text-align: right;
+  margin-left: auto;
+  font-size: 13px;
+}
+.revRows small,
+.sessionBar small {
+  display: block;
+  margin-top: 5px;
+}
+.revRows .attention {
+  color: var(--accent);
+}
+.revRows details,
+.revRows label {
+  display: block;
+  font-size: 14px;
+  margin: 15px 0 0;
+}
+.revRows textarea {
+  display: block;
+  margin-top: 10px;
+  min-height: 88px;
+  width: 100%;
+  resize: vertical;
+}
+.sessionBar {
+  background: var(--surface);
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+@media (max-width: 760px) {
+  .revGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .revRows > div {
+    padding: 14px;
+  }
+  .revRows a {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .revRows small {
+    font-size: 12px;
+  }
+  .revisionHub .filters > * {
+    max-width: 100%;
+  }
+  .revisionHub .levels button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+.revEntry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.revEntry a {
+  flex: 1;
+}
+.revEntry button {
+  color: var(--accent);
+  padding: 4px;
+}

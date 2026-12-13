@@ -1,0 +1,325 @@
+.visualPage .algoList a {
+  flex: 1 1 17%;
+}
+.deep {
+  margin: 16px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.deepHead,
+.deepInputs,
+.deepTransport > div,
+.deep form,
+.deep button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.deepHead,
+.deepInputs {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.deepHead {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+.deep section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.deep button,
+.deep select,
+.deep form input {
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  max-width: 100%;
+  color: var(--text);
+  margin: 0;
+}
+.deep button {
+  justify-content: center;
+  min-height: 36px;
+}
+.deep svg:not(.deepMap svg) {
+  width: 16px;
+  height: 16px;
+}
+.deep button.deepPlay {
+  background: var(--button);
+  color: var(--ink);
+  min-width: 84px;
+}
+.deepInputs,
+.deep form,
+.deepTransport,
+.deep details {
+  padding: 14px var(--pad);
+}
+.deepInputs,
+.deep form {
+  border-bottom: 1px solid var(--border);
+}
+.deep code,
+.deepMap button,
+.deep table button {
+  font: 13px/1.6 var(--mono);
+}
+.deepInputs code {
+  flex: 1;
+  min-width: 100px;
+  color: var(--accent);
+}
+.deep form {
+  flex-wrap: wrap;
+  align-items: end;
+}
+.deep form label {
+  flex: 1 1 160px;
+  font-size: 13px;
+}
+.deep form input {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+}
+.deep form span {
+  width: 100%;
+  color: var(--accent);
+}
+.deepGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(285px, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.deepMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.deepBoard {
+  background:
+    radial-gradient(var(--border) 0.85px, transparent 1px) center/18px 18px,
+    var(--bg);
+  min-height: 290px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 10px;
+}
+.deepMap,
+.deep table {
+  margin: auto;
+  position: relative;
+}
+.deepMap svg {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+}
+.deepMap button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 41px;
+  height: 41px;
+  min-height: 0;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  padding: 0;
+  transition:
+    background 0.32s,
+    border-color 0.32s,
+    box-shadow 0.32s;
+}
+.deepMap button.ghost {
+  border-style: dashed;
+  color: var(--sub);
+  width: 32px;
+  height: 32px;
+}
+.deepMap small {
+  position: absolute;
+  top: -21px;
+  background: var(--bg);
+  color: var(--sub);
+  font-size: 10px;
+  line-height: 17px;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.deep table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  width: auto;
+}
+.deep td,
+.deep th {
+  padding: 0;
+  border: 0;
+  text-align: center;
+  color: var(--sub);
+  font-size: 12px;
+  white-space: pre;
+}
+.deep th {
+  min-width: 25px;
+}
+.deep table button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.deep button.done {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  background: color-mix(in srgb, var(--green) 9%, var(--surface));
+}
+.deep button.related,
+.deep button.picked,
+.deep button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+.deep button.current {
+  background: var(--button);
+  color: var(--ink);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--tint);
+  animation: deepPulse 0.38s ease-out;
+}
+@keyframes deepPulse {
+  from {
+    box-shadow: 0 0 0 14px var(--tint);
+  }
+}
+.deepHint {
+  font-size: 13px;
+  color: var(--sub);
+  padding: 10px var(--pad);
+  background: var(--bg);
+  text-align: center;
+}
+.deepHint button {
+  display: inline-flex;
+  margin-left: 6px;
+}
+.deepTransport > div {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.deepTransport input {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.deepNotes {
+  border-left: 1px solid var(--border);
+  padding: var(--pad);
+  min-width: 0;
+}
+.deepNotes small {
+  color: var(--accent);
+  font: bold 11px var(--mono);
+  letter-spacing: 1.4px;
+}
+.deepNotes strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 10px;
+}
+.deep section p {
+  font-size: 14px;
+  color: var(--sub);
+  margin: 6px 0 14px;
+  line-height: 1.6;
+}
+.deepNotes > code {
+  color: var(--green);
+}
+.deepLines {
+  margin-top: 18px;
+  background: var(--bg);
+  padding: 10px 0;
+  border-radius: 10px;
+}
+.deepLines code {
+  display: block;
+  padding: 6px 12px;
+  color: var(--sub);
+  font-size: 12px;
+  border-left: 3px solid transparent;
+}
+.deepLines code[aria-current] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.deep details {
+  font-size: 14px;
+}
+.deep .vizOpen {
+  margin: 0 var(--pad) 16px;
+  display: inline-flex;
+  color: var(--accent);
+  align-items: center;
+  gap: 8px;
+}
+@container (width < 780px) {
+  .deepGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .deepNotes {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .deepTransport button,
+  .deepTransport select {
+    padding: 6px;
+  }
+  .deepTransport > div {
+    gap: 4px;
+  }
+  .deep table {
+    border-spacing: 2px;
+  }
+  .deep table button {
+    width: 30px;
+    height: 32px;
+    min-height: 32px;
+    font-size: 11px;
+  }
+  .deepBoard {
+    padding: 4px;
+    min-height: 200px;
+  }
+}
+.deepGoal {
+  padding: var(--pad) var(--pad) 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+@container (width < 475px) {
+  .deepMap button {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+  .deepMap button.ghost {
+    width: 27px;
+    height: 27px;
+  }
+  .deepMap small {
+    top: -22px;
+  }
+}
