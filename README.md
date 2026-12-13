@@ -180,7 +180,7 @@ Copy `.env.example` to `.env.local` only for connected services. Keep secrets ou
 
 ### Accounts and private beta
 
-1. On an authorized Supabase project run [001_beta.sql](supabase/migrations/001_beta.sql) once, then [002_sync.sql](supabase/migrations/002_sync.sql), then [seed.sql](supabase/seed.sql) in the SQL editor. For existing beta projects apply only 002_sync.sql before updating the app. The migration expects Supabase roles and auth.users. Regenerate the seed with `npm run seed`. Seed inserts preserve existing edits. Source changes to cases require updating the deployed server bundle as well.
+1. On an authorized Supabase project run [001_beta.sql](supabase/migrations/001_beta.sql) once, then [002_sync.sql](supabase/migrations/002_sync.sql), then the locally generated `supabase/seed.sql` in the SQL editor. For existing beta projects apply only 002_sync.sql before updating the app. The migration expects Supabase roles and auth.users. Regenerate the seed with `npm run seed`. Seed inserts preserve existing edits. Source changes to cases require updating the deployed server bundle as well.
 2. Enable email sign-in and set the Site URL and allowed redirect URLs for /dashboard, /reset-password and /onboarding on your development and production origins. Configure verification email delivery. Configure [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) and [GitHub](https://supabase.com/docs/guides/auth/social-login/auth-github) credentials and callbacks in Supabase for social login. Review [password recovery](https://supabase.com/docs/guides/auth/passwords) and email rate limits before inviting users.
 3. Bootstrap access with SQL, replacing both sample values. Use an existing verified auth UUID for the administrator.
 
