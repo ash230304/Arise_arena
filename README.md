@@ -6,6 +6,10 @@ A Next.js private-beta training app for turning an explained algorithm into an i
 
 Use Node.js 26 and run `npm ci`, `npm run seed` and `npm run dev`. The install script creates an empty server-only case list if missing. The seed command generates `supabase/seed.sql` from the available cases. Guest practice works with the public examples. Verified submissions require the private case file and a configured judge. Keep `lib/private.ts`, generated SQL, account data and environment secrets outside Git. The full test counts in the release report refer to the maintainer workspace.
 
+## Dynamic programming course
+
+Open [Master Dynamic Programming](http://127.0.0.1:3177/learn/dynamic-programming) from Explore → DP Lab. Try the [Fibonacci cache walkthrough](http://127.0.0.1:3177/learn/dynamic-programming/playground?problem=fib&method=Memoization) or [two-robot grid](http://127.0.0.1:3177/learn/dynamic-programming/playground?problem=cherry). The lab has 34 practice contracts separate from the 50 Gym problems. Explore [zero and duplicate tiles](http://127.0.0.1:3177/learn/dynamic-programming/playground?problem=count-subsets), [grid cache hits](http://127.0.0.1:3177/learn/dynamic-programming/playground?problem=path-cost&method=Memoization) and [trading with a cooldown](http://127.0.0.1:3177/learn/dynamic-programming/playground?problem=cooldown). See [coverage, limitations and verification](docs/DP.md).
+
 ## Summit Sprint
 
 Open [Summit Sprint](http://127.0.0.1:3177/sprint) on the local development server or follow the card on Home or Dashboard. Choose three or five stops and an optional opening topic. Tick **Start with shuffled pseudocode** for a reconstruction puzzle. Each of the 11 topics has both a hands-on board and a code-ordering puzzle.
@@ -110,6 +114,10 @@ Try **Reverse an Array**. In the demo, replace the three underscores with `left 
 
 ## Interactive algorithm visualizer
 
+In the [Two pointers lab](http://127.0.0.1:3177/visualizer/reverse-array?lesson=pointers), drag opposite ends together or select both tiles to reverse the array. In the [Search lab](http://127.0.0.1:3177/visualizer/binary-search?lesson=search), choose the lower midpoint and decide which half can still contain the target. Both support custom input, undo and restart. Switch back to Guided replay to review the code.
+
+Open the [Sum lab](http://127.0.0.1:3177/visualizer/sliding-window?lesson=sum) or [Maximum lab](http://127.0.0.1:3177/visualizer/sliding-window?lesson=maximum). Drag the window, use the arrow keys or predict the next result to move forward. Edit input changes the array and window size across both labs and the guided replay. Switching labs starts at the first window. Predictions are temporary practice and award no XP.
+
 Open [the visualizer](http://127.0.0.1:3177/visualizer) from Explore or the dashboard. The five array routes are /visualizer/reverse-array, /visualizer/binary-search, /visualizer/two-sum, /visualizer/bubble-sort and /visualizer/sliding-window. Select Edit input for 1–10 integers in the range −99 to 99. Binary Search requires strictly increasing values. Sliding Window shows the maximum in each group of k adjacent items.
 
 Play or pause, step forward or back, drag the timeline, reset, switch between 0.5× and 2×, or expand the player. Focus the player and use Space or the arrow keys. Escape leaves fullscreen. Enable Predict next to pause before decisions. The animations respect reduced-motion settings.
@@ -117,6 +125,8 @@ Play or pause, step forward or back, drag the timeline, reset, switch between 0.
 Reverse an Array, Binary Search, Two Sum and Sliding Window Maximum have embedded reference players in Understand and guided coding. Use Alt+V from Fill gaps or Code along. Bubble Sort has a standalone lesson with comparison practice. The traces come from reference algorithms in lib/traces.ts and do not execute student code or require external services.
 
 ### Advanced visualizers
+
+Practice [tree BFS](http://127.0.0.1:3177/visualizer/binary-tree?lesson=bfs) and [graph DFS](http://127.0.0.1:3177/visualizer/graph-traversal?lesson=dfs). Both boards offer both methods. Edit nodes or edges in Guided replay, then switch to a lab. Drag nodes to change their layout and select nodes to visit them. Trees use left-first order by slot, even after dragging. Graphs visit reachable vertices from the chosen start, checking neighbors in ascending order. The final comparison shows both orders. Layout and practice progress reset when switching labs.
 
 Use [Binary Trees](http://127.0.0.1:3177/visualizer/binary-tree) to add nodes or remove subtrees, then trace inorder traversal, height or a root-to-leaf sum. In [Graphs](http://127.0.0.1:3177/visualizer/graph-traversal), select two vertices to toggle an edge. Choose BFS for directed hops, connected components for undirected groups or Kahn’s algorithm for cycle detection.
 

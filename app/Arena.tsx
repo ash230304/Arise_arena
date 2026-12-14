@@ -1,4 +1,5 @@
 'use client'
+import dynamic from 'next/dynamic'
 import { useState, useEffect, useRef } from 'react'
 import {
   ArrowRight,
@@ -35,10 +36,19 @@ import Roadmap, { Badges } from './Roadmap'
 import { mastery, recommended, taskHref } from '../lib/mastery'
 import Account from './Account'
 export type Shared = { s: State; save: (s: State) => void }
+const DynamicCourse = dynamic(() => import('./dp/Course'), {
+  ssr: false,
+  loading: () => (
+    <div role="status" className="dpLoading">
+      Loading DP workspace…
+    </div>
+  ),
+})
 const links = [
   ['Dashboard', 'dashboard'],
   ['Summit Sprint', 'sprint'],
   ['Roadmap', 'roadmap'],
+  ['DP Lab', 'learn/dynamic-programming'],
   ['Foundations Lab', 'foundations'],
   ['Analytics', 'analytics'],
   ['Achievements', 'achievements'],
@@ -327,6 +337,10 @@ export default function Arena({
           </main>
         ) : route === 'daily-challenge' ? (
           <Daily {...shared} items={items} />
+        ) : route === 'learn' && slug === 'dynamic-programming' ? (
+          <main className="wrap page">
+            <DynamicCourse {...shared} />
+          </main>
         ) : gym ? (
           <Gym {...shared} p={p} route={route} />
         ) : (

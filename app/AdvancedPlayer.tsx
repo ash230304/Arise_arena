@@ -1,6 +1,9 @@
+import { MapEdges } from './MapEdges'
+import { TraversalLab } from './TraversalLab'
+import type { Method } from '../lib/traversal'
 import { Prediction } from './Prediction'
 import { advancedPrompt } from '../lib/predictions'
-import { useState, useEffect, useMemo, useId, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   Pause,
   Play,
@@ -14,7 +17,15 @@ import { advancedTrace, advancedViz, fields, parseAdvanced, instructions } from 
 import { catalog } from '../lib/catalog'
 
 const format = (args: unknown[]) => args.map((x) => (Array.isArray(x) ? x.join(', ') : String(x)))
-export function AdvancedPlayer({ problem, compact = false }: { problem: number; compact?: boolean }) {
+export function AdvancedPlayer({
+  problem,
+  compact = false,
+  lesson,
+}: {
+  problem: number
+  compact?: boolean
+  lesson?: string
+}) {
   const group = advancedViz.find((g) => g.modes.includes(problem))!
   const [id, select] = useState(problem)
   return (
@@ -31,12 +42,27 @@ export function AdvancedPlayer({ problem, compact = false }: { problem: number; 
           </select>
         )}
       </div>
-      <Run key={id} id={id} compact={compact} slug={group.slug} />
+      {!compact && group.slug === 'dynamic-programming' && (
+        <a className="vizOpen" href="/learn/dynamic-programming">
+          Open the DP learning roadmap <ArrowRight />
+        </a>
+      )}
+      <Run key={id} lesson={lesson} id={id} compact={compact} slug={group.slug} />
     </div>
   )
 }
 
-function Run({ id, compact, slug }: { id: number; compact: boolean; slug: string }) {
+function Run({
+  id,
+  compact,
+  slug,
+  lesson,
+}: {
+  id: number
+  compact: boolean
+  slug: string
+  lesson?: string
+}) {
   const p = catalog[id],
     initial = p.cases[0][0]
   const [args, setArgs] = useState(initial),
@@ -54,6 +80,10 @@ function Run({ id, compact, slug }: { id: number; compact: boolean; slug: string
     last = frames.length - 1,
     graph = id >= 40 && id <= 42,
     tree = id >= 34 && id <= 36
+  const hasLab = !compact && (graph || tree)
+  const [view, changeView] = useState<Method | 'trace'>(
+    hasLab && (lesson === 'bfs' || lesson === 'dfs') ? lesson : 'trace',
+  )
   const board = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const viewport = board.current
@@ -64,8 +94,7 @@ function Run({ id, compact, slug }: { id: number; compact: boolean; slug: string
     if (rect.left < outer.left || rect.right > outer.right)
       viewport.scrollLeft += rect.left - outer.left + (rect.width - outer.width) / 2
   }, [f])
-  const marker = useId(),
-    width = graph ? 390 : id === 32 ? Math.max(380, 52 * 2 ** (args[0] as number[]).length) : 480
+  const width = graph ? 390 : id === 32 ? Math.max(380, 52 * 2 ** (args[0] as number[]).length) : 480
   const height = graph ? 310 : tree ? 264 : Math.max(160, Math.max(0, ...nodes.flatMap((n) => n.y)) + 42)
   useEffect(() => {
     if (!playing) return
@@ -148,7 +177,7 @@ function Run({ id, compact, slug }: { id: number; compact: boolean; slug: string
       aria-label={p.title + ' reference visualization'}
       tabIndex={0}
       onKeyDown={(e) => {
-        if (practice || e.target !== e.currentTarget) return
+        if (view !== 'trace' || practice || e.target !== e.currentTarget) return
         if (e.key === ' ') toggle()
         else if (e.key === 'ArrowRight') jump(step + 1)
         else if (e.key === 'ArrowLeft') jump(step - 1)
@@ -156,7 +185,26 @@ function Run({ id, compact, slug }: { id: number; compact: boolean; slug: string
         e.preventDefault()
       }}
     >
-      {!compact && <div className="deepGoal">{p.task}</div>}
+      {hasLab && (
+        <div className="walkModes" role="group" aria-label="Traversal mode">
+          {(['trace', 'bfs', 'dfs'] as const).map((mode) => (
+            <button
+              key={mode}
+              disabled={practice}
+              className={view === mode ? 'deepPlay' : ''}
+              aria-pressed={view === mode}
+              onClick={() => {
+                play(false)
+                pick(-1)
+                changeView(mode)
+              }}
+            >
+              {mode === 'trace' ? 'Guided replay' : mode.toUpperCase() + ' lab'}
+            </button>
+          ))}
+        </div>
+      )}
+      {!compact && view === 'trace' && <div className="deepGoal">{p.task}</div>}
       <div className="deepInputs">
         <code>{JSON.stringify(args).slice(1, -1)}</code>
         <button
@@ -204,220 +252,182 @@ function Run({ id, compact, slug }: { id: number; compact: boolean; slug: string
           {error && <span role="alert">{error}</span>}
         </form>
       )}
-      <div className="deepGrid">
-        <div className="deepMain">
-          <div className="deepBoard" inert={practice} ref={board}>
-            {rows.length ? (
-              <table>
-                <thead>
-                  <tr>
-                    <th>{id === 49 ? '↓ / →' : 'i'}</th>
-                    {cols.map((v, i) => (
-                      <th key={i}>{v}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((v, r) => (
-                    <tr key={r}>
-                      <th>{v}</th>
-                      {cols.map((_, c) => {
-                        const i = r * cols.length + c
-                        return (
-                          <td key={i}>
-                            <button
-                              aria-label={'Cell ' + r + ', ' + c + ' value ' + (f.cells[i] ?? 'unknown')}
-                              className={status(i)}
-                              onClick={() => jump(i)}
-                            >
-                              {f.cells[i] ?? '·'}
-                            </button>
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <div className="deepMap" style={{ width, minWidth: width > 480 ? 650 : 282, height }}>
-                <svg
-                  width="100%"
-                  viewBox={'0 0 ' + width + ' ' + height}
-                  preserveAspectRatio="none"
-                  height={height}
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <marker
-                      id={marker}
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="6"
-                      markerHeight="6"
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M0 0 L10 5 L0 10Z" fill="var(--sub)" />
-                    </marker>
-                  </defs>
-                  {edges.map(([u, v]) => {
-                    const x = (nodes[u].x * width) / 100,
-                      y = nodes[u].y,
-                      X = (nodes[v].x * width) / 100,
-                      Y = nodes[v].y,
-                      dx = X - x,
-                      dy = Y - y
-                    const bend =
-                      graph && id !== 40 && edges.some(([a, b]) => a === v && b === u) ? 0.18 : 0
-                    const cx = (X + x) / 2 - dy * bend,
-                      cy = (Y + y) / 2 + dx * bend
-                    const t = graph && u !== v ? 22 / Math.hypot(X - cx, Y - cy) : 0
-                    const d =
-                      u === v
-                        ? 'M' + (x - 13) + ' ' + (y - 15) + ' c-35 -46 61 -46 26 0'
-                        : 'M' +
-                          x +
-                          ' ' +
-                          y +
-                          ' Q' +
-                          cx +
-                          ' ' +
-                          cy +
-                          ' ' +
-                          (X - t * (X - cx)) +
-                          ' ' +
-                          (Y - t * (Y - cy))
-                    const lit = graph
-                      ? f.edge?.includes(u) &&
-                        f.edge.includes(v) &&
-                        (u !== v || f.edge[0] === f.edge[1]) &&
-                        (id === 40 || f.edge[0] === u)
-                      : f.related.includes(u) && f.related.includes(v)
-                    return (
-                      <path
-                        key={u + '-' + v}
-                        d={d}
-                        fill="none"
-                        stroke={lit ? 'var(--accent)' : 'var(--sub)'}
-                        opacity={lit ? 1 : 0.55}
-                        strokeWidth={lit ? 3 : 1.6}
-                        markerEnd={graph && id !== 40 ? 'url(#' + marker + ')' : undefined}
-                      />
-                    )
-                  })}
-                </svg>
-                {Array.from({ length: slots }, (_, i) => {
-                  const node = nodes[i],
-                    depth = Math.floor(Math.log2(i + 1))
-                  if (!node && i && !nodes[(i - 1) >> 1]) return null
-                  const x = node?.x ?? (100 * (i + 1.5 - 2 ** depth)) / 2 ** depth,
-                    y = node?.y ?? 30 + depth * 63
-                  const label = graph
-                    ? 'Vertex ' + i
-                    : tree
-                      ? (node ? 'Remove subtree' : 'Add node') + ' at slot ' + i
-                      : 'Branch ' + i + ' sum ' + node.label
-                  return (
-                    <button
-                      key={i}
-                      aria-label={label}
-                      className={node ? status(i) : 'ghost'}
-                      style={{ left: x + '%', top: y }}
-                      onClick={() => clickNode(i)}
-                    >
-                      {node?.label ?? '+'}
-                      {node?.tag && <small>{node.tag}</small>}
-                    </button>
-                  )
-                })}
+      {view !== 'trace' ? (
+        <TraversalLab
+          key={view + JSON.stringify(args)}
+          id={id}
+          nodes={nodes}
+          edges={edges}
+          method={view}
+          width={width}
+          height={height}
+        />
+      ) : (
+        <>
+          <div className="deepGrid">
+            <div className="deepMain">
+              <div className="deepBoard" inert={practice} ref={board}>
+                {rows.length ? (
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>{id === 49 ? '↓ / →' : 'i'}</th>
+                        {cols.map((v, i) => (
+                          <th key={i}>{v}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((v, r) => (
+                        <tr key={r}>
+                          <th>{v}</th>
+                          {cols.map((_, c) => {
+                            const i = r * cols.length + c
+                            return (
+                              <td key={i}>
+                                <button
+                                  aria-label={
+                                    'Cell ' + r + ', ' + c + ' value ' + (f.cells[i] ?? 'unknown')
+                                  }
+                                  className={status(i)}
+                                  onClick={() => jump(i)}
+                                >
+                                  {f.cells[i] ?? '·'}
+                                </button>
+                              </td>
+                            )
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <div className="deepMap" style={{ width, minWidth: width > 480 ? 650 : 282, height }}>
+                    <MapEdges
+                      nodes={nodes}
+                      edges={edges}
+                      width={width}
+                      height={height}
+                      id={id}
+                      frame={f}
+                    />
+                    {Array.from({ length: slots }, (_, i) => {
+                      const node = nodes[i],
+                        depth = Math.floor(Math.log2(i + 1))
+                      if (!node && i && !nodes[(i - 1) >> 1]) return null
+                      const x = node?.x ?? (100 * (i + 1.5 - 2 ** depth)) / 2 ** depth,
+                        y = node?.y ?? 30 + depth * 63
+                      const label = graph
+                        ? 'Vertex ' + i
+                        : tree
+                          ? (node ? 'Remove subtree' : 'Add node') + ' at slot ' + i
+                          : 'Branch ' + i + ' sum ' + node.label
+                      return (
+                        <button
+                          key={i}
+                          aria-label={label}
+                          className={node ? status(i) : 'ghost'}
+                          style={{ left: x + '%', top: y }}
+                          onClick={() => clickNode(i)}
+                        >
+                          {node?.label ?? '+'}
+                          {node?.tag && <small>{node.tag}</small>}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          <div className="deepHint">
-            {description} {source >= 0 && <button onClick={() => pick(-1)}>Cancel edge</button>}
-          </div>
-          <Prediction
-            compact={compact}
-            id={id}
-            prepare={(turn) => advancedPrompt(id, trace, turn)}
-            lock={(index) => {
-              lock(index !== null)
-              if (index !== null) {
-                show(false)
-                jump(index)
-              }
-            }}
-          />
-          <div className="deepTransport" inert={practice}>
-            <input
-              aria-label="Step"
-              type="range"
-              min={0}
-              max={last}
-              value={step}
-              onChange={(e) => jump(+e.target.value)}
-            />
-            <div>
-              <button aria-label="Reset" onClick={() => jump(0)}>
-                <RotateCcw />
-              </button>
-              <button aria-label="Previous step" disabled={!step} onClick={() => jump(step - 1)}>
-                <StepBack />
-              </button>
-              <button className="deepPlay" onClick={toggle} disabled={!last}>
-                {playing ? <Pause /> : <Play />}
-                {playing ? 'Pause' : step === last ? 'Replay' : 'Play'}
-              </button>
-              <button aria-label="Next step" disabled={step === last} onClick={() => jump(step + 1)}>
-                <StepForward />
-              </button>
-              <select value={speed} aria-label="Playback speed" onChange={(e) => rate(+e.target.value)}>
-                {[0.5, 1, 1.5, 2].map((v) => (
-                  <option key={v} value={v}>
-                    {v}×
-                  </option>
-                ))}
-              </select>
+              <div className="deepHint">
+                {description} {source >= 0 && <button onClick={() => pick(-1)}>Cancel edge</button>}
+              </div>
+              <Prediction
+                compact={compact}
+                id={id}
+                prepare={(turn) => advancedPrompt(id, trace, turn)}
+                lock={(index) => {
+                  lock(index !== null)
+                  if (index !== null) {
+                    show(false)
+                    jump(index)
+                  }
+                }}
+              />
+              <div className="deepTransport" inert={practice}>
+                <input
+                  aria-label="Step"
+                  type="range"
+                  min={0}
+                  max={last}
+                  value={step}
+                  onChange={(e) => jump(+e.target.value)}
+                />
+                <div>
+                  <button aria-label="Reset" onClick={() => jump(0)}>
+                    <RotateCcw />
+                  </button>
+                  <button aria-label="Previous step" disabled={!step} onClick={() => jump(step - 1)}>
+                    <StepBack />
+                  </button>
+                  <button className="deepPlay" onClick={toggle} disabled={!last}>
+                    {playing ? <Pause /> : <Play />}
+                    {playing ? 'Pause' : step === last ? 'Replay' : 'Play'}
+                  </button>
+                  <button aria-label="Next step" disabled={step === last} onClick={() => jump(step + 1)}>
+                    <StepForward />
+                  </button>
+                  <select
+                    value={speed}
+                    aria-label="Playback speed"
+                    onChange={(e) => rate(+e.target.value)}
+                  >
+                    {[0.5, 1, 1.5, 2].map((v) => (
+                      <option key={v} value={v}>
+                        {v}×
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
+            <aside className="deepNotes">
+              <small>
+                STEP {step + 1} / {frames.length}
+              </small>
+              <div aria-live="polite">
+                <strong>{f.title}</strong>
+                <p>{f.note}</p>
+              </div>
+              {f.state && <code>{f.state}</code>}
+              <div className="deepLines">
+                {instructions[id].map((line, i) => (
+                  <code key={i} aria-current={step !== last && i === f.line ? 'step' : undefined}>
+                    {line}
+                  </code>
+                ))}
+              </div>
+            </aside>
           </div>
-        </div>
-        <aside className="deepNotes">
-          <small>
-            STEP {step + 1} / {frames.length}
-          </small>
-          <div aria-live="polite">
-            <strong>{f.title}</strong>
-            <p>{f.note}</p>
-          </div>
-          {f.state && <code>{f.state}</code>}
-          <div className="deepLines">
-            {instructions[id].map((line, i) => (
-              <code key={i} aria-current={step !== last && i === f.line ? 'step' : undefined}>
-                {line}
-              </code>
-            ))}
-          </div>
-        </aside>
-      </div>
-      <details>
-        <summary>Why it works · Complexity</summary>
-        <p>{p.why}</p>
-        <p>{p.trap}</p>
-        <b>{p.cost}</b>
-        {(id === 46 || id === 47) && (
-          <p>
-            The optimized solver keeps two previous values. This diagram saves the full row for
-            inspection.
-          </p>
-        )}
-      </details>
-      <a
-        className="vizOpen"
-        href={compact ? '/visualizer/' + slug + '?lesson=' + p.slug : '/coding-gym/' + p.slug}
-      >
-        {compact ? 'Open full visualizer' : 'Practice in Coding Gym'} <ArrowRight />
-      </a>
+          <details>
+            <summary>Why it works · Complexity</summary>
+            <p>{p.why}</p>
+            <p>{p.trap}</p>
+            <b>{p.cost}</b>
+            {(id === 46 || id === 47) && (
+              <p>
+                The optimized solver keeps two previous values. This diagram saves the full row for
+                inspection.
+              </p>
+            )}
+          </details>
+          <a
+            className="vizOpen"
+            href={compact ? '/visualizer/' + slug + '?lesson=' + p.slug : '/coding-gym/' + p.slug}
+          >
+            {compact ? 'Open full visualizer' : 'Practice in Coding Gym'} <ArrowRight />
+          </a>
+        </>
+      )}{' '}
     </section>
   )
 }

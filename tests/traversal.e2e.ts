@@ -1,0 +1,42 @@
+import { test, expect } from '@playwright/test'
+test('tree order, hints, drag and replay edits', async ({ page: p }) => {
+  await p.goto('/visualizer/binary-tree')
+  await p.getByLabel('Add node at slot 3').click()
+  await p.getByText('BFS lab', { exact: true }).click()
+  const tile = (i: number) => p.getByRole('button', { name: new RegExp('@ ' + i + '$') })
+  await tile(0).click()
+  await tile(2).click()
+  await expect(p.locator('.walkPanel [role=status]')).toContainText('oldest')
+  for (const i of [1, 2, 3, 4]) await tile(i).press('Enter')
+  await expect(p.getByText('Traversal complete')).toBeVisible()
+  await expect(p.locator('.walkCompare code')).toHaveText([
+    '8 @ 0 → 4 @ 1 → 9 @ 2 → 4 @ 3 → 6 @ 4',
+    '8 @ 0 → 4 @ 1 → 4 @ 3 → 6 @ 4 → 9 @ 2',
+  ])
+  await p.getByText('Undo', { exact: true }).click()
+  await expect(p.getByText('Choose the next node')).toBeVisible()
+  await p.getByText('DFS lab', { exact: true }).click()
+  const box = (await tile(0).boundingBox())!
+  await p.mouse.move(box.x + 20, box.y + 20)
+  await p.mouse.down()
+  await p.mouse.move(box.x + 80, box.y + 20, { steps: 6 })
+  await p.mouse.up()
+  expect((await tile(0).boundingBox())!.x).toBeGreaterThan(box.x + 40)
+  await expect(tile(0)).toHaveAttribute('aria-pressed', 'false')
+  for (const i of [0, 1, 3, 4, 2]) await tile(i).click()
+  await expect(p.getByText('Traversal complete')).toBeVisible()
+})
+test('graph handles cycles and disconnected vertices on mobile', async ({ page: p }) => {
+  await p.setViewportSize({ width: 360, height: 780 })
+  await p.goto('/visualizer/graph-traversal?lesson=bfs')
+  await p.getByText('Edit input').click()
+  await p.locator('.deep form input').fill('0,1,0,1,0,0,0,0,1')
+  await p.getByText('Apply', { exact: true }).click()
+  await p.getByLabel('Visit 0', { exact: true }).click()
+  await p.getByLabel('Visit 1', { exact: true }).click()
+  await expect(p.getByText('Unreachable from 0 · 2')).toBeVisible()
+  await p.getByLabel('Start vertex', { exact: true }).selectOption('2')
+  await p.getByLabel('Visit 2', { exact: true }).click()
+  await expect(p.getByText('Unreachable from 2 · 0 → 1')).toBeVisible()
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+})

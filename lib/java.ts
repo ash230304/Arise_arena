@@ -240,7 +240,7 @@ export function stdin(cases: Case[]) {
     '\n'
   )
 }
-export function harness(p: Problem, code: string, browser = false) {
+export function harness(p: Pick<Problem, 'i' | 'sig'>, code: string, browser = false) {
   const args =
     p.i === 17
       ? 'list(x[0], Integer.parseInt(x[1]))'

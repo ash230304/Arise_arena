@@ -1,7 +1,12 @@
 import type { Case, Problem } from './catalog'
 import { harness, stdin } from './java'
 import { Failure } from './server'
-export async function execute(p: Problem, code: string, cases: Case[], privateRun: boolean) {
+export async function execute(
+  p: Pick<Problem, 'i' | 'sig'>,
+  code: string,
+  cases: Case[],
+  privateRun: boolean,
+) {
   const base = process.env.JUDGE0_URL!
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (process.env.JUDGE0_TOKEN) headers['X-Auth-Token'] = process.env.JUDGE0_TOKEN

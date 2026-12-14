@@ -323,3 +323,76 @@
     top: -22px;
   }
 }
+.walkModes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 14px var(--pad);
+  border-bottom: 1px solid var(--border);
+}
+.deep .walkModes button {
+  min-width: 0;
+  padding: 8px clamp(5px, 1.5cqw, 14px);
+}
+.walkModes strong {
+  margin-right: auto;
+}
+.walkPanel {
+  padding: var(--pad);
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+.walkPanel h3 {
+  font-size: 21px;
+}
+.walkPanel code {
+  background: var(--alt);
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  color: var(--accent);
+}
+.walkPanel p {
+  color: var(--sub);
+  font-size: 14px;
+}
+.walkMap button {
+  touch-action: none;
+  user-select: none;
+}
+.walkMap button b {
+  position: absolute;
+  right: -6px;
+  bottom: -5px;
+  font-size: 11px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--bg);
+  width: 17px;
+  line-height: 17px;
+}
+.deep .walkMap button small {
+  top: -16px;
+  line-height: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walkMap path {
+    transition:
+      stroke 0.25s,
+      opacity 0.25s;
+  }
+}
+.walkCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+}
+.walkCompare code {
+  display: block;
+  margin-top: 6px;
+}

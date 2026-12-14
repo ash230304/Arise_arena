@@ -20,6 +20,10 @@ export default async function Page({
       .includes(route)
   )
     notFound()
+  if (route === 'learn' && slug === 'dynamic-programming') {
+    if (path.length > 3 || (path[2] && path[2] !== 'playground')) notFound()
+    return <Arena route={route} slug={slug} />
+  }
   if (
     path.length > 2 ||
     (route === 'sprint' && slug) ||

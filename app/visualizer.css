@@ -608,3 +608,280 @@
 .vizRoot:focus-visible {
   border-radius: 14px;
 }
+
+.wlModes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: fit-content;
+  margin-bottom: 18px;
+}
+.wlModes button {
+  font-weight: 600;
+  font-size: clamp(12px, 3cqw, 14px);
+  padding: 11px clamp(6px, 2cqw, 18px);
+  border-radius: 9px;
+  justify-content: center;
+}
+.wlModes [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.windowLab {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 16px;
+}
+.windowLab > * {
+  background: var(--surface);
+  padding: var(--pad);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.windowLab small,
+.windowLab p {
+  color: var(--sub);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.wlTrack {
+  position: relative;
+  display: flex;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  margin: 42px 0 22px;
+  font: 600 clamp(12px, 4cqw, 23px) var(--mono);
+  background: var(--alt);
+  border-radius: 10px;
+}
+.wlTrack:active {
+  cursor: grabbing;
+}
+.wlTrack div {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  line-height: 68px;
+  color: var(--sub);
+}
+.wlTrack small {
+  position: absolute;
+  top: -24px;
+  justify-content: center;
+  width: 100%;
+  font: 12px var(--mono);
+}
+.wlTrack [data-active='true'] {
+  color: var(--text);
+}
+.wlTrack span {
+  position: absolute;
+  inset-block: -4px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.wlTrack svg {
+  background: var(--surface);
+  border-radius: 6px;
+  transform: translateY(10px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wlTrack span {
+    transition: left 0.2s ease-out;
+  }
+}
+.wlControls {
+  text-align: center;
+}
+.wlStats {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+.wlStats div,
+.windowLab code {
+  padding: 14px;
+  background: var(--alt);
+  border-radius: 12px;
+}
+.wlStats strong,
+.windowLab code {
+  display: block;
+  color: var(--accent);
+  font: 600 18px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.wlStats div:last-child strong {
+  color: var(--green);
+}
+.windowLab form,
+.windowLab label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.windowLab input {
+  width: 90px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 8px;
+}
+.windowLab form label {
+  display: contents;
+}
+.windowLab [role='status'] {
+  margin-top: 10px;
+  color: var(--text);
+}
+.windowLab h3 {
+  margin: 14px 0;
+  font-size: 21px;
+}
+.windowLab code {
+  margin: 10px 0 16px;
+  font-size: 15px;
+}
+.windowLab details {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.windowLab summary {
+  display: list-item;
+  color: var(--accent);
+  font-weight: 600;
+}
+.windowLab details p {
+  margin: 12px 0;
+}
+@container (max-width:760px) {
+  .windowLab {
+    grid-template-columns: 100%;
+  }
+  .wlStats div {
+    padding: 10px;
+  }
+  .wlStats strong {
+    font-size: 16px;
+  }
+  .windowLab small,
+  .wlControls p {
+    font-size: 12px;
+  }
+  .wlTrack {
+    font-size: clamp(10px, 3.1cqw, 18px);
+  }
+}
+.plBoard {
+  position: relative;
+  display: flex;
+  margin: 24px 0;
+  user-select: none;
+  overflow: hidden;
+  padding: 4px 0;
+}
+.plBoard button {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 8px;
+  justify-items: center;
+  padding: 4px 1px;
+  font: 600 clamp(10px, 3cqw, 21px) var(--mono);
+  color: var(--sub);
+}
+.plBoard button:focus-visible {
+  outline-offset: -2px;
+}
+.plBoard[data-search='false'] button {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.plBoard b {
+  display: grid;
+  place-items: center;
+  background: var(--alt);
+  width: 100%;
+  border-radius: 7px;
+  height: 58px;
+  transform: translateX(var(--drag, 0));
+  pointer-events: none;
+}
+.plBoard button[style*='--drag'] b {
+  background: var(--button);
+  color: var(--ink);
+  z-index: 2;
+  position: relative;
+}
+.plBoard span {
+  font-size: 13px;
+  height: 18px;
+  color: var(--accent);
+}
+.plBoard [data-active='true'] b {
+  background: var(--tint);
+  color: var(--text);
+}
+.plBoard [data-settled='true'] :is(b, span) {
+  color: var(--green);
+}
+.plBoard [aria-pressed='true'] b,
+.plBoard button:enabled:hover b {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent);
+}
+.plBoard button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.plBoard i {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.plChoices {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.plChoices button {
+  font-size: 14px;
+  padding: 10px;
+}
+.plActions {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+.pointerLab [role='status'] {
+  min-height: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plBoard i {
+    transition:
+      left 0.32s,
+      width 0.32s;
+  }
+  .plBoard b {
+    transition:
+      background 0.28s,
+      color 0.28s;
+  }
+}

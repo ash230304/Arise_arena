@@ -1,3 +1,5 @@
+import { PointerLab } from './PointerLab'
+import { WindowLab } from './WindowLab'
 import { Prediction } from './Prediction'
 import { kindId, basicPrompt } from '../lib/predictions'
 import { advancedViz } from '../lib/advanced-traces'
@@ -67,10 +69,11 @@ export function Visualizer({ slug, lesson }: { lesson?: string; slug?: string })
       {advanced ? (
         <AdvancedPlayer
           key={advanced.slug + lesson}
+          lesson={lesson}
           problem={advanced.modes.find((i) => catalog[i].slug === lesson) ?? advanced.modes[0]}
         />
       ) : (
-        <Player key={selected.slug} algorithm={selected} />
+        <Player key={selected.slug + lesson} algorithm={selected} lesson={lesson} />
       )}
     </div>
   )
@@ -204,7 +207,15 @@ function Board({
   )
 }
 
-export function Player({ algorithm: a, compact = false }: { algorithm: Algorithm; compact?: boolean }) {
+export function Player({
+  algorithm: a,
+  compact = false,
+  lesson,
+}: {
+  algorithm: Algorithm
+  compact?: boolean
+  lesson?: string
+}) {
   const [practice, lock] = useState(false)
   const [input, apply] = useState<{ values: readonly number[]; parameter: number }>({
     values: a.values,
@@ -229,6 +240,19 @@ export function Player({ algorithm: a, compact = false }: { algorithm: Algorithm
   const duration = Math.min(570, 720 / speed)
   const target = a.slug === 'two-sum' || a.slug === 'binary-search',
     windowed = a.slug === 'sliding-window'
+  const lessons: string[][] = windowed
+    ? [
+        ['sum', 'Sum lab'],
+        ['maximum', 'Maximum lab'],
+      ]
+    : a.slug === 'reverse-array'
+      ? [['pointers', 'Two pointers lab']]
+      : a.slug === 'binary-search'
+        ? [['search', 'Search lab']]
+        : []
+  const [view, switchView] = useState(
+    !compact && lesson && lessons.some(([id]) => id === lesson) ? lesson : 'trace',
+  )
   function go(index: number) {
     play(false)
     pick('')
@@ -274,7 +298,7 @@ export function Player({ algorithm: a, compact = false }: { algorithm: Algorithm
       aria-label={a.name + ' reference visualization'}
       tabIndex={0}
       onKeyDown={(e) => {
-        if (practice || e.target !== e.currentTarget) return
+        if (view !== 'trace' || practice || e.target !== e.currentTarget) return
         if (e.key === 'ArrowLeft') go(pos - 1)
         else if (e.key === 'ArrowRight' && !blocked) go(pos + 1)
         else if (e.key === ' ') toggle()
@@ -286,7 +310,7 @@ export function Player({ algorithm: a, compact = false }: { algorithm: Algorithm
       <div className="vizTop">
         <div>
           <h2>{a.name}</h2>
-          <p>{a.goal}</p>
+          <p>{view === 'sum' ? 'Find the largest sum of k consecutive values.' : a.goal}</p>
         </div>
         <div className="row">
           <button
@@ -307,6 +331,22 @@ export function Player({ algorithm: a, compact = false }: { algorithm: Algorithm
           </button>
         </div>
       </div>
+      {lessons.length > 0 && !compact && (
+        <div className="wlModes" role="group" aria-label={a.name + ' lessons'}>
+          {[['trace', 'Guided replay'], ...lessons].map(([id, title]) => (
+            <button
+              key={id}
+              aria-pressed={view === id}
+              onClick={() => {
+                play(false)
+                switchView(id)
+              }}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+      )}
       {editing && (
         <form
           className="vizInput"
@@ -354,160 +394,188 @@ export function Player({ algorithm: a, compact = false }: { algorithm: Algorithm
           {error && <div role="alert">{error}</div>}
         </form>
       )}
-      <div className="vizGrid">
-        <section className="vizStage">
-          <div className="vizBar">
-            <small>
-              <i />
-              Reference algorithm
-            </small>
-            <button
-              className={predict ? 'on' : ''}
-              disabled={practice}
-              aria-pressed={predict}
-              onClick={() => {
-                play(false)
-                mode(!predict)
-                pick('')
+      {view === 'search' || view === 'pointers' ? (
+        <PointerLab
+          key={[view, input.values, input.parameter].join('/')}
+          values={input.values}
+          frames={frames}
+          search={view === 'search'}
+          target={input.parameter}
+        />
+      ) : view !== 'trace' ? (
+        <WindowLab
+          key={[view, input.values, input.parameter].join('/')}
+          values={input.values}
+          k={input.parameter}
+          frames={frames}
+          sum={view === 'sum'}
+        />
+      ) : (
+        <div className="vizGrid">
+          <section className="vizStage">
+            <div className="vizBar">
+              <small>
+                <i />
+                Reference algorithm
+              </small>
+              <button
+                className={predict ? 'on' : ''}
+                disabled={practice}
+                aria-pressed={predict}
+                onClick={() => {
+                  play(false)
+                  mode(!predict)
+                  pick('')
+                }}
+              >
+                <Brain />
+                Predict next {predict && <Check />}
+              </button>
+            </div>
+            <Board
+              bars={a.slug === 'bubble-sort'}
+              key={input.values.join(',')}
+              frame={f}
+              values={input.values}
+              duration={duration}
+            />
+            {f.memory && (
+              <div className="vizMemory">
+                <span>{windowed ? 'Deque · value @ index' : 'Map · value → index'}</span>
+                {!f.memory.length ? 'Empty' : f.memory.map((entry) => <b key={entry}>{entry}</b>)}
+                {windowed && <strong>Output [{f.out?.join(', ')}]</strong>}
+              </div>
+            )}
+            <div className="vizNote" aria-live="polite">
+              <div>
+                <strong>{f.action}</strong>
+                {output !== undefined && <code>Return {output}</code>}
+              </div>
+              <p>{f.note}</p>
+            </div>
+            {question && (
+              <div className="vizQuiz">
+                <strong>{question.question}</strong>
+                <div className="row wraprow">
+                  {question.choices.map((x) => (
+                    <button key={x} aria-pressed={answer === x} onClick={() => pick(x)}>
+                      {x}
+                    </button>
+                  ))}
+                </div>
+                {answer && (
+                  <p role="status">
+                    {answer === question.answer
+                      ? 'Correct. '
+                      : 'The answer is “' + question.answer + '”. '}
+                    {question.reason}
+                  </p>
+                )}
+              </div>
+            )}
+            <Prediction
+              compact={compact}
+              id={kindId(a.problem)}
+              prepare={(turn) => basicPrompt(kindId(a.problem), frames, turn)}
+              lock={(index) => {
+                lock(index !== null)
+                if (index !== null) {
+                  edit(false)
+                  mode(false)
+                  go(index)
+                }
               }}
-            >
-              <Brain />
-              Predict next {predict && <Check />}
+            />
+            <div className="vizControls" inert={practice}>
+              <div className="row">
+                <input
+                  type="range"
+                  min="0"
+                  max={end}
+                  value={pos}
+                  aria-label="Step"
+                  style={{
+                    background:
+                      'linear-gradient(to right,var(--accent) ' +
+                      (pos / end) * 100 +
+                      '%,var(--border) 0)',
+                  }}
+                  onChange={(e) => go(+e.target.value)}
+                />
+                <small>
+                  Step {pos + 1} / {frames.length}
+                </small>
+              </div>
+              <div className="vizButtons">
+                <button aria-label="Reset" title="Reset" onClick={() => go(0)}>
+                  <RotateCcw />
+                </button>
+                <button aria-label="Previous step" disabled={!pos} onClick={() => go(pos - 1)}>
+                  <StepBack />
+                </button>
+                <button disabled={blocked} className="primary" onClick={toggle}>
+                  {running ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+                  {finished ? 'Replay' : running ? 'Pause' : 'Play'}
+                </button>
+                <button
+                  aria-label="Next step"
+                  disabled={finished || blocked}
+                  onClick={() => go(pos + 1)}
+                >
+                  <StepForward />
+                </button>
+                <select
+                  aria-label="Playback speed"
+                  value={speed}
+                  onChange={(e) => rate(+e.target.value)}
+                >
+                  {[0.5, 1, 1.5, 2].map((v) => (
+                    <option value={v} key={v}>
+                      {v}×
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </section>
+          <aside className="vizSide">
+            <button className="vizCodeTitle" aria-expanded={code} onClick={() => display(!code)}>
+              <CodeXml />
+              Pseudocode
+              <ChevronDown />
             </button>
-          </div>
-          <Board
-            bars={a.slug === 'bubble-sort'}
-            key={input.values.join(',')}
-            frame={f}
-            values={input.values}
-            duration={duration}
-          />
-          {f.memory && (
-            <div className="vizMemory">
-              <span>{windowed ? 'Deque · value @ index' : 'Map · value → index'}</span>
-              {!f.memory.length ? 'Empty' : f.memory.map((entry) => <b key={entry}>{entry}</b>)}
-              {windowed && <strong>Output [{f.out?.join(', ')}]</strong>}
-            </div>
-          )}
-          <div className="vizNote" aria-live="polite">
-            <div>
-              <strong>{f.action}</strong>
-              {output !== undefined && <code>Return {output}</code>}
-            </div>
-            <p>{f.note}</p>
-          </div>
-          {question && (
-            <div className="vizQuiz">
-              <strong>{question.question}</strong>
-              <div className="row wraprow">
-                {question.choices.map((x) => (
-                  <button key={x} aria-pressed={answer === x} onClick={() => pick(x)}>
-                    {x}
-                  </button>
+            {code && (
+              <div className="vizCode">
+                {a.code.map((line, i) => (
+                  <div key={i} aria-current={i === f.line ? 'step' : undefined}>
+                    <span>{i + 1}</span>
+                    <code>{line}</code>
+                  </div>
                 ))}
               </div>
-              {answer && (
-                <p role="status">
-                  {answer === question.answer
-                    ? 'Correct. '
-                    : 'The answer is “' + question.answer + '”. '}
-                  {question.reason}
-                </p>
-              )}
-            </div>
-          )}
-          <Prediction
-            compact={compact}
-            id={kindId(a.problem)}
-            prepare={(turn) => basicPrompt(kindId(a.problem), frames, turn)}
-            lock={(index) => {
-              lock(index !== null)
-              if (index !== null) {
-                edit(false)
-                mode(false)
-                go(index)
-              }
-            }}
-          />
-          <div className="vizControls" inert={practice}>
-            <div className="row">
-              <input
-                type="range"
-                min="0"
-                max={end}
-                value={pos}
-                aria-label="Step"
-                style={{
-                  background:
-                    'linear-gradient(to right,var(--accent) ' + (pos / end) * 100 + '%,var(--border) 0)',
-                }}
-                onChange={(e) => go(+e.target.value)}
-              />
-              <small>
-                Step {pos + 1} / {frames.length}
-              </small>
-            </div>
-            <div className="vizButtons">
-              <button aria-label="Reset" title="Reset" onClick={() => go(0)}>
-                <RotateCcw />
-              </button>
-              <button aria-label="Previous step" disabled={!pos} onClick={() => go(pos - 1)}>
-                <StepBack />
-              </button>
-              <button disabled={blocked} className="primary" onClick={toggle}>
-                {running ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
-                {finished ? 'Replay' : running ? 'Pause' : 'Play'}
-              </button>
-              <button aria-label="Next step" disabled={finished || blocked} onClick={() => go(pos + 1)}>
-                <StepForward />
-              </button>
-              <select aria-label="Playback speed" value={speed} onChange={(e) => rate(+e.target.value)}>
-                {[0.5, 1, 1.5, 2].map((v) => (
-                  <option value={v} key={v}>
-                    {v}×
-                  </option>
+            )}
+            <div className="vizVars">
+              <h3>Variables</h3>
+              <div>
+                {Object.entries(f.vars).map(([k, v]) => (
+                  <span key={k}>
+                    {k} <b>{v}</b>
+                  </span>
                 ))}
-              </select>
+              </div>
             </div>
-          </div>
-        </section>
-        <aside className="vizSide">
-          <button className="vizCodeTitle" aria-expanded={code} onClick={() => display(!code)}>
-            <CodeXml />
-            Pseudocode
-            <ChevronDown />
-          </button>
-          {code && (
-            <div className="vizCode">
-              {a.code.map((line, i) => (
-                <div key={i} aria-current={i === f.line ? 'step' : undefined}>
-                  <span>{i + 1}</span>
-                  <code>{line}</code>
-                </div>
-              ))}
+            <div className="vizCosts">
+              <span>
+                Time <b>{a.time}</b>
+              </span>
+              <span>
+                Space <b>{a.space}</b>
+              </span>
             </div>
-          )}
-          <div className="vizVars">
-            <h3>Variables</h3>
-            <div>
-              {Object.entries(f.vars).map(([k, v]) => (
-                <span key={k}>
-                  {k} <b>{v}</b>
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="vizCosts">
-            <span>
-              Time <b>{a.time}</b>
-            </span>
-            <span>
-              Space <b>{a.space}</b>
-            </span>
-          </div>
-        </aside>
-      </div>
-      {!compact && (
+          </aside>
+        </div>
+      )}
+      {!compact && view !== 'sum' && (
         <div className="vizFoot">
           <small>{a.topic} · Reference steps, independent of your code</small>
           {exercise ? (

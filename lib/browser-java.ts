@@ -24,7 +24,7 @@ export function checkExamples(cases: Case[], actual: string[], elapsed?: number)
 }
 
 export function javaPractice(
-  p: Problem,
+  p: Pick<Problem, 'i' | 'sig'>,
   code: string,
   cases: Case[],
   status: (text: string) => void,
